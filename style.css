@@ -1,0 +1,159 @@
+:root {
+    --bg: linear-gradient(135deg, #1e3c72, #2a5298);
+    --card: white;
+    --text: #000;
+    --input-bg: #fff;
+    --btn: #3498db;
+    --btn-hover: #2980b9;
+}
+
+.dark {
+    --bg: #121212;
+    --card: #1e1e1e;
+    --text: #ffffff;
+    --input-bg: #2c2c2c;
+    --btn: #444;
+    --btn-hover: #666;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* melhor que height fixa */
+    transition: 0.4s ease;
+    padding: 15px;
+}
+
+/* 🔥 Card adaptável */
+.calculadora {
+    background: var(--card);
+    color: var(--text);
+    width: 100%;
+    max-width: 420px;
+    padding: clamp(15px, 3vw, 25px);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transition: 0.4s ease;
+}
+
+/* Cabeçalho */
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h2 {
+    margin: 0;
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+}
+
+.topo-botoes {
+    display: flex;
+    gap: 8px;
+}
+
+.toggle,
+.btn-historico {
+    cursor: pointer;
+    font-size: clamp(0.8rem, 2vw, 1rem);
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: none;
+    background: var(--btn);
+    color: white;
+    transition: 0.3s;
+}
+
+.toggle:hover,
+.btn-historico:hover {
+    background: var(--btn-hover);
+}
+
+/* Display */
+input {
+    width: 100%;
+    padding: clamp(12px, 3vw, 18px);
+    font-size: clamp(1.2rem, 4vw, 1.6rem);
+    text-align: right;
+    margin: 15px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    background: var(--input-bg);
+    color: var(--text);
+    transition: 0.3s;
+}
+
+/* Botões */
+.botoes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(6px, 2vw, 12px);
+}
+
+button {
+    padding: clamp(14px, 3vw, 20px);
+    font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: var(--btn);
+    color: white;
+    transition: transform 0.1s ease, background 0.2s ease;
+}
+
+button:hover {
+    background: var(--btn-hover);
+    transform: scale(1.05);
+}
+
+.limpar {
+    grid-column: span 4;
+    background: #e74c3c;
+}
+
+/* Histórico */
+.historico {
+    margin-top: 15px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    border-top: 1px solid #ccc;
+}
+
+.historico.ativo {
+    max-height: 180px;
+    padding-top: 10px;
+    overflow-y: auto;
+}
+
+.item-historico {
+    margin-bottom: 5px;
+    font-size: clamp(0.8rem, 2vw, 0.95rem);
+}
+
+/* 📱 Ajuste para telas muito pequenas */
+@media (max-width: 350px) {
+    .calculadora {
+        padding: 12px;
+    }
+
+    button {
+        padding: 12px;
+    }
+}
+
+/* 🖥️ Ajuste para telas grandes */
+@media (min-width: 1000px) {
+    .calculadora {
+        max-width: 480px;
+    }
+}
